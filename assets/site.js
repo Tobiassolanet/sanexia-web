@@ -31,6 +31,70 @@
     rv.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* ---------- Dial de la semana ---------- */
+  var dial = document.getElementById('dial');
+  if (dial) {
+    var box = dial.parentNode, dayEl = document.getElementById('dial-day'), whoEl = document.getElementById('dial-who');
+    var DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+    var C = 220, R = 160, SW = 26, GAP = 7, SEG = 360 / 7;
+    function pt(a, r) { var t = (a - 90) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)]; }
+    function arc(a0, a1, r) { var p0 = pt(a0, r), p1 = pt(a1, r); return 'M' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2); }
+    dial.innerHTML = '<defs>' +
+      '<radialGradient id="dg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E1F7EB" stop-opacity=".35"/><stop offset="1" stop-color="#E1F7EB" stop-opacity="0"/></radialGradient>' +
+      '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '</defs>';
+    var halo = svgEl('circle', { cx: C, cy: C, r: 120, fill: 'url(#dg)', opacity: 0, style: 'transition: opacity .8s ease' });
+    dial.appendChild(halo);
+    dial.appendChild(svgEl('circle', { cx: C, cy: C, r: R - 38, fill: 'none', stroke: 'rgba(255,255,255,.08)', 'stroke-dasharray': '2 6' }));
+    var segs = DAYS.map(function (d, i) {
+      var we = i >= 5;
+      var base = svgEl('path', { d: arc(i * SEG + GAP, (i + 1) * SEG - GAP, R), fill: 'none', stroke: 'rgba(255,255,255,.08)', 'stroke-width': SW, 'stroke-linecap': 'round' });
+      var lit = svgEl('path', { d: arc(i * SEG + GAP, (i + 1) * SEG - GAP, R), fill: 'none', stroke: we ? '#E1F7EB' : '#C9C6E0', 'stroke-width': SW, 'stroke-linecap': 'round', opacity: 0.18, style: 'transition: opacity .6s ease' });
+      if (we) lit.setAttribute('filter', 'url(#glow)');
+      var lp = pt(i * SEG + SEG / 2, R + 36);
+      var lab = svgEl('text', { x: lp[0], y: lp[1] + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: we ? '#E1F7EB' : '#C9C6E0', opacity: 0.55, style: 'font-family: Instrument Sans, Inter, sans-serif; transition: opacity .4s' });
+      lab.textContent = d.charAt(0) === 'M' && i === 2 ? 'X' : d.charAt(0);
+      dial.appendChild(base); dial.appendChild(lit); dial.appendChild(lab);
+      return { lit: lit, lab: lab, we: we };
+    });
+    var hand = svgEl('g', {});
+    hand.appendChild(svgEl('line', { x1: C, y1: C, x2: C, y2: C - R + 24, stroke: 'rgba(255,255,255,.35)', 'stroke-width': 1.5, 'stroke-dasharray': '3 5' }));
+    var knob = svgEl('circle', { cx: C, cy: C - R, r: 9, fill: '#fff', filter: 'url(#glow)' });
+    hand.appendChild(knob);
+    dial.appendChild(hand);
+    var dots = [];
+    for (var n = 0; n < 10; n++) { var dd = svgEl('circle', { r: 4, fill: '#E1F7EB', opacity: 0 }); dial.appendChild(dd); dots.push({ el: dd, a: Math.random() * 360, s: 0.4 + Math.random() * 0.6, ph: Math.random() }); }
+
+    var angle = 0, last = null, cur = -1, PERIOD = 9000;
+    function setDay(i) {
+      cur = i; var we = i >= 5;
+      segs.forEach(function (s, k) { s.lit.setAttribute('opacity', k === i ? 1 : (k < i ? 0.5 : 0.18)); s.lab.setAttribute('opacity', k === i ? 1 : 0.55); });
+      dayEl.textContent = DAYS[i]; dayEl.classList.remove('swap'); void dayEl.offsetWidth; dayEl.classList.add('swap');
+      whoEl.textContent = we ? 'Equipo Sanexia' : 'Su equipo';
+      box.classList.toggle('we', we);
+      halo.setAttribute('opacity', we ? 1 : 0);
+      knob.setAttribute('fill', we ? '#E1F7EB' : '#fff');
+    }
+    function frame(ts) {
+      if (last === null) last = ts;
+      angle = (angle + (ts - last) / PERIOD * 360) % 360; last = ts;
+      hand.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' ' + C + ' ' + C + ')');
+      var i = Math.floor(angle / SEG);
+      if (i !== cur) setDay(i);
+      var we = i >= 5;
+      dots.forEach(function (d) {
+        d.ph += (we ? 0.006 : 0) * d.s;
+        if (d.ph > 1) { d.ph = 0; d.a = Math.random() * 360; }
+        var r = R - 40 - d.ph * 70, p = pt(d.a, r);
+        d.el.setAttribute('cx', p[0].toFixed(1)); d.el.setAttribute('cy', p[1].toFixed(1));
+        d.el.setAttribute('opacity', we ? (Math.sin(d.ph * Math.PI) * 0.9).toFixed(2) : 0);
+      });
+      requestAnimationFrame(frame);
+    }
+    if (reduce) { angle = SEG * 5.5; hand.setAttribute('transform', 'rotate(' + angle + ' ' + C + ' ' + C + ')'); setDay(5); }
+    else requestAnimationFrame(frame);
+  }
+
   /* ---------- 01 · Salas ---------- */
   var salas = document.getElementById('salas');
   if (salas) {

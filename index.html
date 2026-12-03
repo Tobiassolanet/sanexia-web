@@ -58,20 +58,20 @@
         <a href="#modelo" class="btn btn-ghost">Ver cómo funciona</a>
       </div>
     </div>
-    <figure class="week rv" style="--d:.35s" aria-label="Semana tipo: de lunes a viernes trabaja su hospital; sábado y domingo, Sanexia en las mismas salas">
-      <div class="week-head"><span>Actividad en sus salas</span><span>Semana tipo</span></div>
-      <ul class="days" aria-hidden="true">
-        <li style="--h:78%;--d:.6s"><b></b>L</li>
-        <li style="--h:84%;--d:.68s"><b></b>M</li>
-        <li style="--h:80%;--d:.76s"><b></b>X</li>
-        <li style="--h:86%;--d:.84s"><b></b>J</li>
-        <li style="--h:76%;--d:.92s"><b></b>V</li>
-        <li class="we" style="--h:82%;--d:1.25s"><b></b>S</li>
-        <li class="we" style="--h:82%;--d:1.35s"><b></b>D</li>
-      </ul>
+    <figure class="dial rv" style="--d:.35s" aria-label="Semana tipo: de lunes a viernes trabaja su hospital; sábado y domingo, Sanexia en las mismas salas">
+      <div class="dial-box">
+        <svg id="dial" viewBox="0 0 440 440" aria-hidden="true"></svg>
+        <div class="dial-center" aria-hidden="true">
+          <span class="dial-day" id="dial-day">Lunes</span>
+          <span class="dial-who" id="dial-who">Su equipo</span>
+        </div>
+        <span class="chip c1" aria-hidden="true"><i></i>Consultas</span>
+        <span class="chip c2" aria-hidden="true"><i></i>Pruebas</span>
+        <span class="chip c3" aria-hidden="true"><i></i>Cirugía</span>
+      </div>
       <figcaption class="legend">
-        <span><i class="sw" style="background:#C9C6E0"></i>Su hospital</span>
-        <span><i class="sw" style="background:#E1F7EB"></i>Sanexia</span>
+        <span><i class="sw" style="background:#C9C6E0"></i>Lunes a viernes · su hospital</span>
+        <span><i class="sw" style="background:#E1F7EB"></i>Sábado y domingo · Sanexia</span>
       </figcaption>
     </figure>
   </div>
