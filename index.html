@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,11 +14,13 @@
 <meta property="og:url" content="https://www.sanexiasalud.com/">
 <meta property="og:image" content="https://www.sanexiasalud.com/assets/img/og-sanexia.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2B205B">
+<meta name="theme-color" content="#1E1645">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.remove('no-js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Sanexia","legalName":"Sanexia Servicios Sanitarios S.L.","url":"https://www.sanexiasalud.com/","logo":"https://www.sanexiasalud.com/assets/img/icon-512.png","email":"contacto@sanexiasalud.com","sameAs":["https://www.linkedin.com/company/sanexia/"]}
 </script>
@@ -26,12 +28,13 @@
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
-<header class="site-header">
+<header class="site-header dark" id="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Sanexia, inicio"><img src="assets/img/sanexia-simbolo.png" alt="" width="36" height="28"><span>Sanexia</span></a>
+    <a class="brand" href="./" aria-label="Sanexia, inicio"><img src="assets/img/sanexia-simbolo.png" alt="" width="34" height="27"><span>Sanexia</span></a>
     <nav class="nav" aria-label="Principal">
+      <a href="#modelo">El modelo</a>
       <a href="nosotros/">Nosotros</a>
-      <a href="#contacto" class="btn btn-ink">Solicitar una reunión</a>
+      <a href="#contacto" class="btn btn-mint">Hablemos</a>
     </nav>
   </div>
 </header>
@@ -39,15 +42,33 @@
 <main id="contenido">
 
 <section class="hero">
+  <div class="grain" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-text">
-      <p class="kicker">Internalización sanitaria</p>
-      <h1>Su hospital, también <span>el fin de semana.</span></h1>
-      <p class="sub">Reducimos listas de espera con un equipo clínico completo que trabaja sábados y domingos en las salas de su hospital.</p>
-      <div><a href="#contacto" class="btn btn-white">Solicitar una reunión</a></div>
+      <span class="pill rv in"><i></i>Internalización sanitaria</span>
+      <h1 aria-label="Su hospital, también el fin de semana.">
+        <span class="w" aria-hidden="true"><span style="--d:.05s">Su</span></span> <span class="w" aria-hidden="true"><span style="--d:.12s">hospital,</span></span>
+        <span class="w" aria-hidden="true"><span style="--d:.19s">también</span></span> <span class="w" aria-hidden="true"><span style="--d:.26s" class="mint">el</span></span>
+        <span class="w" aria-hidden="true"><span style="--d:.33s" class="mint">fin</span></span> <span class="w" aria-hidden="true"><span style="--d:.40s" class="mint">de</span></span>
+        <span class="w" aria-hidden="true"><span style="--d:.47s" class="mint">semana.</span></span>
+      </h1>
+      <p class="sub rv" style="--d:.5s">Reducimos listas de espera con un equipo clínico completo que trabaja sábados y domingos en las salas de su hospital.</p>
+      <div class="cta-row rv" style="--d:.6s">
+        <a href="#contacto" class="btn btn-mint">Solicitar una reunión <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#modelo" class="btn btn-ghost">Ver cómo funciona</a>
+      </div>
     </div>
-    <figure class="week" aria-label="Semana tipo: de lunes a viernes trabaja su hospital; sábado y domingo, Sanexia en las mismas salas">
-      <ul class="days" aria-hidden="true"><li>L</li><li>M</li><li>X</li><li>J</li><li>V</li><li class="we">S</li><li class="we">D</li></ul>
+    <figure class="week rv" style="--d:.35s" aria-label="Semana tipo: de lunes a viernes trabaja su hospital; sábado y domingo, Sanexia en las mismas salas">
+      <div class="week-head"><span>Actividad en sus salas</span><span>Semana tipo</span></div>
+      <ul class="days" aria-hidden="true">
+        <li style="--h:78%;--d:.6s"><b></b>L</li>
+        <li style="--h:84%;--d:.68s"><b></b>M</li>
+        <li style="--h:80%;--d:.76s"><b></b>X</li>
+        <li style="--h:86%;--d:.84s"><b></b>J</li>
+        <li style="--h:76%;--d:.92s"><b></b>V</li>
+        <li class="we" style="--h:82%;--d:1.25s"><b></b>S</li>
+        <li class="we" style="--h:82%;--d:1.35s"><b></b>D</li>
+      </ul>
       <figcaption class="legend">
         <span><i class="sw" style="background:#C9C6E0"></i>Su hospital</span>
         <span><i class="sw" style="background:#E1F7EB"></i>Sanexia</span>
@@ -56,37 +77,47 @@
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap" style="display:flex;flex-direction:column;gap:36px">
-    <div class="stack" style="max-width:760px">
-      <span class="num">01</span>
-      <h2 class="h2">Usamos las salas que su hospital ya tiene libres.</h2>
-      <p class="lead">Sin obras, sin equipos nuevos y sin tocar la semana de su plantilla.</p>
-    </div>
-    <div class="card">
-      <div class="tabs" role="tablist" aria-label="Momentos de la semana">
-        <button type="button" class="tab" role="tab" aria-selected="true" data-stage="0"><b>1</b><span><strong>Lunes a viernes</strong><small>Su equipo, a pleno</small></span></button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-stage="1"><b>2</b><span><strong>Fin de semana</strong><small>Salas vacías</small></span></button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-stage="2"><b>3</b><span><strong>Fin de semana con Sanexia</strong><small>Un equipo más</small></span></button>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Consultas externas</span><span>Pruebas diagnósticas</span><span>Cirugía</span><span>Sábados y domingos</span><span>En sus salas</span><span>Con su historia clínica</span><span>Pago por acto</span>
+    <span>Consultas externas</span><span>Pruebas diagnósticas</span><span>Cirugía</span><span>Sábados y domingos</span><span>En sus salas</span><span>Con su historia clínica</span><span>Pago por acto</span>
+  </div>
+</div>
+
+<section class="sec" id="modelo">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="stack">
+        <span class="eyebrow rv">01 · El modelo</span>
+        <h2 class="h2 rv" style="--d:.08s">Usamos las salas que su hospital ya tiene libres.</h2>
       </div>
-      <div id="salas"></div>
+      <p class="lead rv" style="--d:.16s">Sin obras, sin equipos nuevos y sin tocar la semana de su plantilla.</p>
+    </div>
+    <div class="card rv">
+      <div class="tabs" role="tablist" aria-label="Momentos de la semana">
+        <span class="tab-ind" aria-hidden="true"></span>
+        <button type="button" class="tab" role="tab" aria-selected="true">Lunes a viernes<small>Su equipo, a pleno</small></button>
+        <button type="button" class="tab" role="tab" aria-selected="false">Fin de semana<small>Salas vacías</small></button>
+        <button type="button" class="tab" role="tab" aria-selected="false">Con Sanexia<small>Un equipo más</small></button>
+      </div>
+      <div class="stage"><div id="salas"></div></div>
       <p class="caption" id="caption" aria-live="polite"></p>
     </div>
   </div>
 </section>
 
 <section class="sec evo" id="evolucion">
-  <div class="wrap">
-    <div class="evo-text stack">
-      <span class="num">02</span>
-      <h2 class="h2">La lista deja de crecer y empieza a bajar.</h2>
-      <p class="lead">Cada fin de semana se suma actividad a la que su servicio ya hace. La lista acumulada se reduce sin derivar pacientes.</p>
-      <div class="key">
+  <div class="wrap evo-grid">
+    <div class="stack">
+      <span class="eyebrow rv">02 · El resultado</span>
+      <h2 class="h2 rv" style="--d:.08s">La lista deja de crecer y empieza a bajar.</h2>
+      <p class="lead rv" style="--d:.16s">Cada fin de semana se suma actividad a la que su servicio ya hace. La lista acumulada se reduce sin derivar pacientes.</p>
+      <div class="key rv" style="--d:.24s">
         <span><i style="width:22px;height:4px;border-radius:2px;background:#2B205B"></i>Hoy</span>
         <span><i style="width:22px;border-top:3px dashed #F47230"></i>Con Sanexia</span>
       </div>
     </div>
-    <figure>
+    <figure class="rv" style="--d:.1s;margin:0">
       <div class="chart" id="chart"></div>
       <figcaption class="note">Esquema ilustrativo.</figcaption>
     </figure>
@@ -95,35 +126,38 @@
 
 <section class="sec">
   <div class="wrap duo">
-    <div class="box box-line">
-      <span class="num">03</span>
+    <article class="box box-line rv">
+      <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B205B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-5h6v5"/><path d="M12 8v5M9.5 10.5h5"/></svg></span>
+      <span class="num">03 · En su centro</span>
       <h2>El paciente no cambia de hospital. Su servicio decide.</h2>
       <p>Se atiende en su centro, con su historia clínica. El jefe de servicio fija criterios, casos y protocolos.</p>
-    </div>
-    <div class="box box-ink">
-      <span class="num">04</span>
+    </article>
+    <article class="box box-ink rv" style="--d:.1s">
+      <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#E1F7EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 16l4-4 3 3 5-6"/><path d="M15 9h3v3"/></svg></span>
+      <span class="num">04 · Sin riesgo</span>
       <h2>Paga por acto. Empieza con un piloto.</h2>
       <p>Sin inversión ni coste fijo. Una especialidad y pocas jornadas para medir el resultado antes de ampliar.</p>
-    </div>
+    </article>
   </div>
 </section>
 
 <section class="sec contact" id="contacto">
   <div class="wrap">
     <div class="contact-text">
-      <h2 class="h2">¿Quiere reducir su lista de espera?</h2>
-      <p>Cuéntenos qué especialidad le preocupa y le proponemos un piloto.</p>
-      <p style="margin-top:8px;font-size:15px">También puede escribirnos a <a href="mailto:contacto@sanexiasalud.com">contacto@sanexiasalud.com</a>.</p>
+      <span class="eyebrow rv" style="color:#C9C6E0">Contacto</span>
+      <h2 class="rv" style="--d:.08s">¿Quiere reducir su lista de espera?</h2>
+      <p class="rv" style="--d:.16s">Cuéntenos qué especialidad le preocupa y le proponemos un piloto.</p>
+      <p class="rv" style="--d:.22s;font-size:15px">También puede escribirnos a <a href="mailto:contacto@sanexiasalud.com">contacto@sanexiasalud.com</a>.</p>
     </div>
-    <div class="form">
+    <div class="form rv" style="--d:.12s">
       <form id="form" novalidate>
-        <div class="field"><label for="f-nombre">Nombre y cargo</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="f-centro">Hospital o servicio de salud</label><input id="f-centro" name="centro" type="text" autocomplete="organization" required></div>
-        <div class="field"><label for="f-email">Email profesional</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-        <button type="submit" class="btn btn-ink">Solicitar una reunión</button>
+        <div class="field"><input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder=" " required><label for="f-nombre">Nombre y cargo</label></div>
+        <div class="field"><input id="f-centro" name="centro" type="text" autocomplete="organization" placeholder=" " required><label for="f-centro">Hospital o servicio de salud</label></div>
+        <div class="field"><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="f-email">Email profesional</label></div>
+        <button type="submit" class="btn btn-ink">Solicitar una reunión <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </form>
       <div class="thanks fade" id="thanks" role="status" hidden>
-        <i><svg width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="#2B205B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <i><svg width="22" height="22" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.5 2.5L11 4.5" fill="none" stroke="#2B205B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
         <strong>Gracias. Le escribiremos en breve.</strong>
         <p>Se ha abierto su correo con la solicitud preparada; solo tiene que enviarla.</p>
       </div>
