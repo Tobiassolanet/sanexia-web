@@ -95,7 +95,7 @@
     else requestAnimationFrame(frame);
   }
 
-  /* ---------- 01 · Salas ---------- */
+  /* ---------- 01 Salas ---------- */
   var salas = document.getElementById('salas');
   if (salas) {
     var CAPS = [
@@ -194,7 +194,7 @@
     cap.textContent = CAPS[0];
   }
 
-  /* ---------- 02 · Gráfica ---------- */
+  /* ---------- 02 Gráfica ---------- */
   var chartBox = document.getElementById('chart');
   if (chartBox) {
     var SHAPE = [0.88, 0.87, 0.86, 0.86, 0.89, 0.94, 0.93, 0.89, 0.88, 0.82];
@@ -203,7 +203,7 @@
     var X = function (i) { return 64 + i * 49; };
     var Y = function (f) { return 330 - f * 280; };
     var pathOf = function (pts) { return pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' '); };
-    var c = svgEl('svg', { viewBox: '0 0 860 560', role: 'img', 'aria-label': 'Esquema ilustrativo: la lista de espera se mantiene alta mientras solo trabaja el servicio; con las jornadas de Sanexia, baja de forma sostenida.', style: 'font-family: Instrument Sans, Inter, sans-serif' });
+    var c = svgEl('svg', { viewBox: '0 0 860 560', role: 'img', 'aria-label': 'La lista de espera se mantiene alta mientras solo trabaja el servicio; con las jornadas de Sanexia, baja de forma sostenida.', style: 'font-family: Instrument Sans, Inter, sans-serif' });
     chartBox.appendChild(c);
     var tick = -1, timer = null;
 
@@ -268,7 +268,7 @@
       var n = form.nombre.value.trim(), h = form.centro.value.trim(), m = form.email.value.trim();
       if (!n || !h || !m || !form.email.checkValidity()) { form.reportValidity(); return; }
       var body = 'Nombre y cargo: ' + n + '\nHospital o servicio de salud: ' + h + '\nEmail: ' + m + '\n';
-      window.location.href = 'mailto:contacto@sanexiasalud.com?subject=' + encodeURIComponent('Solicitud de reunión · ' + h) + '&body=' + encodeURIComponent(body);
+      window.location.href = 'mailto:contacto@sanexiasalud.com?subject=' + encodeURIComponent('Solicitud de reunión: ' + h) + '&body=' + encodeURIComponent(body);
       form.hidden = true;
       document.getElementById('thanks').hidden = false;
     });
