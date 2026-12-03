@@ -49,10 +49,10 @@
     var segs = DAYS.map(function (d, i) {
       var we = i >= 5;
       var base = svgEl('path', { d: arc(i * SEG + GAP, (i + 1) * SEG - GAP, R), fill: 'none', stroke: 'rgba(255,255,255,.08)', 'stroke-width': SW, 'stroke-linecap': 'round' });
-      var lit = svgEl('path', { d: arc(i * SEG + GAP, (i + 1) * SEG - GAP, R), fill: 'none', stroke: we ? '#E1F7EB' : '#C9C6E0', 'stroke-width': SW, 'stroke-linecap': 'round', opacity: 0.18, style: 'transition: opacity .6s ease' });
+      var lit = svgEl('path', { d: arc(i * SEG + GAP, (i + 1) * SEG - GAP, R), fill: 'none', stroke: we ? '#4BE3A3' : '#FFFFFF', 'stroke-width': SW, 'stroke-linecap': 'round', opacity: 0.18, style: 'transition: opacity .6s ease' });
       if (we) lit.setAttribute('filter', 'url(#glow)');
       var lp = pt(i * SEG + SEG / 2, R + 36);
-      var lab = svgEl('text', { x: lp[0], y: lp[1] + 5, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: we ? '#E1F7EB' : '#C9C6E0', opacity: 0.55, style: 'font-family: Instrument Sans, Inter, sans-serif; transition: opacity .4s' });
+      var lab = svgEl('text', { x: lp[0], y: lp[1] + 8, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 600, fill: we ? '#4BE3A3' : '#FFFFFF', opacity: 0.6, style: 'font-family: Instrument Sans, Inter, sans-serif; transition: opacity .4s' });
       lab.textContent = d.charAt(0) === 'M' && i === 2 ? 'X' : d.charAt(0);
       dial.appendChild(base); dial.appendChild(lit); dial.appendChild(lab);
       return { lit: lit, lab: lab, we: we };
@@ -73,7 +73,7 @@
       whoEl.textContent = we ? 'Equipo Sanexia' : 'Su equipo';
       box.classList.toggle('we', we);
       halo.setAttribute('opacity', we ? 1 : 0);
-      knob.setAttribute('fill', we ? '#E1F7EB' : '#fff');
+      knob.setAttribute('fill', we ? '#4BE3A3' : '#fff');
     }
     function frame(ts) {
       if (last === null) last = ts;
@@ -105,17 +105,17 @@
     ];
     var WIDE = {
       vb: '0 0 1000 400', pScale: 1.7,
-      labels: [[30, 44, 'LISTA DE ESPERA'], [300, 44, 'SU HOSPITAL'], [745, 44, 'ATENDIDOS']], lsize: 17,
+      labels: [[30, 44, 'LISTA DE ESPERA'], [300, 44, 'SU HOSPITAL'], [745, 44, 'ATENDIDOS']], lsize: 20,
       hosp: [300, 66, 410, 314], room: [182, 137], RP: [[316, 82], [512, 82], [316, 229], [512, 229]],
-      nsize: 18, tsize: 15, sScale: 1.5, sGap: 40,
+      nsize: 21, tsize: 18, sScale: 1.5, sGap: 40,
       q: function (k) { return [30 + (5 - Math.floor(k / 3)) * 42, 120 + (k % 3) * 70]; },
       a: function (k) { return [745 + (k % 5) * 46, 150 + Math.floor(k / 5) * 80]; }
     };
     var NARROW = {
       vb: '0 0 400 760', pScale: 1.9,
-      labels: [[20, 28, 'LISTA DE ESPERA'], [20, 236, 'SU HOSPITAL'], [20, 612, 'ATENDIDOS']], lsize: 16,
+      labels: [[20, 28, 'LISTA DE ESPERA'], [20, 236, 'SU HOSPITAL'], [20, 612, 'ATENDIDOS']], lsize: 20,
       hosp: [10, 252, 380, 326], room: [172, 146], RP: [[24, 266], [204, 266], [24, 420], [204, 420]],
-      nsize: 17, tsize: 14, sScale: 1.4, sGap: 34,
+      nsize: 20, tsize: 17, sScale: 1.4, sGap: 34,
       q: function (k) { return [26 + (k % 6) * 60, 150 - Math.floor(k / 6) * 50]; },
       a: function (k) { return [26 + (k % 5) * 70, 632 + Math.floor(k / 5) * 56]; }
     };
@@ -207,15 +207,15 @@
     chartBox.appendChild(c);
     var tick = -1, timer = null;
 
-    function txt(x, y, t, a) { var e = svgEl('text', Object.assign({ x: x, y: y, 'font-size': 15, 'font-weight': 600, fill: IND }, a || {})); e.textContent = t; return e; }
+    function txt(x, y, t, a) { var e = svgEl('text', Object.assign({ x: x, y: y, 'font-size': 24, 'font-weight': 600, fill: IND }, a || {})); e.textContent = t; return e; }
 
     function draw() {
       c.innerHTML = '';
       var t = tick;
-      c.appendChild(txt(40, 22, 'Pacientes en lista de espera'));
+      c.appendChild(txt(40, 26, 'Pacientes en lista de espera'));
       if (t >= 10) {
-        c.appendChild(svgEl('rect', { x: X(9), y: 34, width: 860 - X(9), height: 500, rx: 10, fill: '#F5F4FA' }));
-        c.appendChild(txt(X(9) + 12, 56, 'Con Sanexia', { 'font-size': 13, fill: SOFT }));
+        c.appendChild(svgEl('rect', { x: X(9), y: 34, width: 860 - X(9), height: 500, rx: 10, fill: '#F1FAF5' }));
+        c.appendChild(txt(X(9) + 14, 66, 'Con Sanexia', { 'font-size': 20, fill: SOFT }));
       }
       [0.25, 0.5, 0.75, 1].forEach(function (f) { c.appendChild(svgEl('line', { x1: 40, y1: Y(f), x2: 820, y2: Y(f), stroke: 'rgba(43,32,91,0.07)' })); });
       var realN = t < 0 ? 0 : Math.min(t + 1, 10);
@@ -230,22 +230,15 @@
         c.appendChild(svgEl('circle', { cx: last[0], cy: last[1], r: 6, fill: ORANGE, stroke: '#fff', 'stroke-width': 2 }));
       }
       c.appendChild(svgEl('line', { x1: 40, y1: 340, x2: 820, y2: 340, stroke: 'rgba(43,32,91,0.25)' }));
-      c.appendChild(txt(820, 362, 'Tiempo', { 'text-anchor': 'end', 'font-size': 13, fill: SOFT }));
-      c.appendChild(txt(40, 400, 'Primeras visitas realizadas al mes'));
+            c.appendChild(txt(40, 392, 'Primeras visitas realizadas al mes'));
       var BH = function (f) { return f * 110; };
       for (var b = 0; b < realN; b++) { var h = BH(VIS[b]); c.appendChild(svgEl('rect', { x: X(b) - 14, y: 534 - h, width: 28, height: h, rx: 4, fill: IND })); }
       for (var q = 0; q < pn; q++) {
         var h1 = BH(0.40), h2 = BH(0.55);
-        c.appendChild(svgEl('rect', { x: X(10 + q) - 14, y: 534 - h1, width: 28, height: h1, rx: 4, fill: '#C9C6E0' }));
+        c.appendChild(svgEl('rect', { x: X(10 + q) - 14, y: 534 - h1, width: 28, height: h1, rx: 4, fill: IND }));
         c.appendChild(svgEl('rect', { x: X(10 + q) - 14, y: 534 - h1 - h2, width: 28, height: h2, rx: 4, fill: ORANGE }));
       }
       c.appendChild(svgEl('line', { x1: 40, y1: 534, x2: 820, y2: 534, stroke: 'rgba(43,32,91,0.25)' }));
-      if (t >= 12) {
-        c.appendChild(svgEl('rect', { x: 520, y: 388, width: 12, height: 12, rx: 3, fill: '#C9C6E0' }));
-        c.appendChild(txt(538, 399, 'Su servicio', { 'font-size': 13, 'font-weight': 500, fill: SOFT }));
-        c.appendChild(svgEl('rect', { x: 640, y: 388, width: 12, height: 12, rx: 3, fill: ORANGE }));
-        c.appendChild(txt(658, 399, 'Jornadas Sanexia', { 'font-size': 13, 'font-weight': 500, fill: SOFT }));
-      }
     }
     function start() {
       clearInterval(timer);
